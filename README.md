@@ -33,6 +33,9 @@ scripts/            # Helper scripts
     clone-website.md # Thin Claude Code invocation bridge
 evals/
   prompts.md        # Eval prompts
+e2e/
+  home.spec.ts      # Playwright E2E tests
+playwright.config.ts
 ```
 
 ## Scripts
@@ -42,6 +45,14 @@ evals/
 - `scripts/compare.mjs` — compares source vs. local screenshots at set widths and reports a diff score.
 - `scripts/health-check.mjs` — checks local routes for overflow, failed requests, console errors, and missing images.
 - `scripts/extract-tokens.mjs` — extracts design tokens from a source URL into CSS variables.
+
+## Testing
+
+End-to-end tests use Playwright.
+
+```bash
+npm run test:e2e
+```
 
 ## How it works
 
