@@ -47,6 +47,10 @@ You preview the result with `npm run dev`.
 
 It is not for copying content you do not own or bypassing protections. Use it only for sites you have rights to or for learning.
 
+## Credits
+
+Big thanks to [JCodesMore](https://github.com/JCodesMore) for the original `ai-website-cloner-template` that this project builds on.
+
 ## License
 
 MIT
