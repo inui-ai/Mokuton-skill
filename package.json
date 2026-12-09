@@ -1,6 +1,6 @@
 {
   "name": "mokuton-skill",
-  "version": "0.6.2",
+  "version": "1.0.0",
   "private": true,
   "description": "Mokuton-skill: a Next.js 16 starter for cloning websites as working local code.",
   "author": "inui-ai",
