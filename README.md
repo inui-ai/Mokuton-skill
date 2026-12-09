@@ -16,27 +16,6 @@ When cloning a site, use these folders:
 - `public/sites/<site>/` — site assets
 - `docs/research/<site>/` — research notes and comparisons
 
-## Quick start
-
-```bash
-npm install
-npm run dev
-```
-
-Open http://localhost:3000.
-
-## Build
-
-```bash
-npm run build
-```
-
-## Docker
-
-```bash
-docker compose up
-```
-
 ## Scripts
 
 - `scripts/check-skill.sh` — validates the skill (frontmatter, links, duplicates).
