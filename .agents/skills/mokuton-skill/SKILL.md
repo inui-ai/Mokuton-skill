@@ -1,17 +1,34 @@
 ---
 name: mokuton-skill
-description: Mokuton-skill: rebuild existing web pages as working local code, matching their real content, assets, responsive layout, and interactions. Use for website cloning, replication, or reverse engineering, including Framer sites and animated pages.
+description: Rebuild existing web pages as working local code, matching their real content, assets, responsive layout, and interactions. Use when the user asks to clone, copy, replicate, or reverse-engineer a website or page, including Framer sites and animated pages (for example "clone this site", "copy this landing page", "replicate this URL", "rebuild this Framer site", "turn this page into Next.js"). Do not use for designing a new site from scratch, scraping or extracting data, or copying content the user does not have rights to.
 ---
 
 # Mokuton-skill
 
 Recreate the supplied pages in the current app. Match the source before adding a new design direction. Deliver working, editable code: screenshots, iframes, and downloaded production bundles are references, not the implementation.
 
+## 0. Scope and permission gate
+
+Before cloning, confirm all of the following:
+
+- The user owns the site or has the rights to clone it. If unclear, ask.
+- Do not clone login, payment, or account pages in a way that could impersonate the original site (phishing risk). Decline or limit such requests.
+- Do not capture cookies, tokens, or authenticated content into `docs/research/` or any committed file.
+- Flag licensed fonts and images. Offer replacements or attribution, and record the decision.
+- If the request is only to study or learn, keep the result local and do not republish.
+
+Stop here if any gate fails.
+
 ## 1. Map the work
 
-Read project instructions, the actual framework/scripts, and existing routes. Open the source URLs with the available browser. Prefer direct HTTP, asset tools, or APIs for extraction when practical; use the browser to establish appearance and behavior.
+Read project instructions, the actual framework and scripts, and existing routes. Open the source URLs with the available browser tool. Prefer direct HTTP, asset tools, or APIs for extraction when practical; use the browser to establish appearance and behavior.
 
-Record a short source-to-local route map and the files each page owns. The canonical Next.js 16 starter app lives at the project root (run `npm run dev` there). Follow the app's conventions; in this template use `src/app/`, `src/components/sites/<site>/`, `public/sites/<site>/`, and `docs/research/<site>/`. Give origins, pages, and downloads distinct names; add a port or URL hash when readable names collide.
+Capability check before starting:
+
+- If a browser tool is available, use it for layout, interaction, and state. If not, fall back to `curl` plus HTML/CSS inspection and state the limits: no JavaScript-driven state, no scroll/hover capture, no computed-style measurement.
+- If delegation to builders is available, use it for independent pages/sections. If not, follow a single-agent path and build sections in order.
+
+Record a short source-to-local route map and the files each page owns. Stack-specific paths, commands, and conventions live in [project conventions](references/project-conventions.md); follow them for this template. Give origins, pages, and downloads distinct names; add a port or URL hash when readable names collide.
 
 - A first root clone may replace the untouched template homepage.
 - Preserve source pathnames for multiple pages from one origin. Query/fragment variations usually represent states of the same route; reproduce those states.
@@ -30,7 +47,7 @@ Treat each observation as one sample of a rule. Read declared values (computed s
 
 Save source screenshots labeled with viewport, scroll position, and interaction state. Capture alternate-state content/assets. Keep one compact page brief: section order, typography, layout measurements, asset mapping, and interactions. Add section briefs only when they help independent builders.
 
-Read the inspection reference for extraction and state comparison. For Framer-generated pages, sticky scenes, reveal animations, or animated media, read Framer and motion.
+Read [the inspection reference](references/inspection-guide.md) for extraction and state comparison. For Framer-generated pages, sticky scenes, reveal animations, or animated media, read [Framer and motion](references/framer-and-motion.md).
 
 Use the source's real text and the files it actually loads: fonts, images, SVGs, and video. A same-named substitute from another provider or icon set has different metrics or shapes. Measure important geometry/computed styles. Inspect layered images and media elements before rebuilding a visual as HTML. Track source URL → local asset path and verify content type/dimensions: a `.png` URL may return AVIF.
 
@@ -55,6 +72,20 @@ Fix the largest visible differences first: geometry, missing sections/layers, ty
 Exercise the real local workflow: navigation between cloned routes, mobile menu, tab/accordion states, carousel boundaries, primary actions, media controls, and observed scroll-linked transitions. Check runtime errors, missing assets, and horizontal overflow. When adding pages, verify existing routes still work. Use a few browser checks at these boundaries rather than assertions about class names.
 
 Run the project's production check. Completion requires a successful build and rendered comparison. State remaining differences precisely instead of calling an unchecked result pixel-perfect.
+
+Cap this loop at 3 passes. After 3 passes, stop and report the remaining differences instead of continuing.
+
+## Checklist
+
+- [ ] Scope and permission gate passed.
+- [ ] Source-to-local route map recorded.
+- [ ] Desktop and mobile observed; interactions exercised.
+- [ ] Page brief with assets and interactions written.
+- [ ] Fonts, colors, assets, routes, shared components established.
+- [ ] All requested sections/routes render with real assets.
+- [ ] Important controls work.
+- [ ] Production check passes.
+- [ ] Remaining differences stated.
 
 ## Deliver
 

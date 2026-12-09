@@ -8,10 +8,10 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
-# Website Reverse-Engineer Template
+# Mokuton-skill
 
 ## What This Is
-A reusable template for reverse-engineering any website into a clean, modern Next.js codebase using AI coding agents. The Next.js + shadcn/ui + Tailwind v4 base is pre-scaffolded — just run `/clone-website <url1> [<url2> ...]`.
+A reusable template for reverse-engineering any website into a clean, modern Next.js codebase using AI coding agents. The Next.js + shadcn/ui + Tailwind v4 base is pre-scaffolded — run `/clone-website <url1> [<url2> ...]`.
 
 ## Tech Stack
 - **Framework:** Next.js 16 (App Router, React 19, TypeScript strict)
@@ -35,10 +35,10 @@ A reusable template for reverse-engineering any website into a clean, modern Nex
 - Responsive: mobile-first
 
 ## Design Principles
-- **Pixel-perfect emulation** — match the target's spacing, colors, typography exactly
-- **No personal aesthetic changes during emulation phase** — match 1:1 first, customize later
-- **Real content** — use actual text and assets from the target site, not placeholders
-- **Beauty-first** — every pixel matters
+- **Match the source first** — reproduce spacing, colors, typography, and behavior before any customization.
+- **No personal aesthetic changes during emulation phase** — match 1:1 first, customize later.
+- **Real content** — use actual text and assets from the target site, not placeholders.
+- **Honest comparison** — state remaining differences precisely; do not call an unchecked result pixel-perfect.
 
 ## Project Structure
 ```
@@ -56,15 +56,15 @@ public/
 docs/
   research/<site>/  # Page brief, asset map, and inspection evidence
   design-references/ # Screenshots and visual references
-scripts/            # Asset download scripts
+scripts/            # Helper scripts
 .agents/
   skills/
-    clone-website/  # Canonical cross-agent cloning workflow
+    mokuton-skill/  # Canonical cross-agent cloning workflow
 .claude/
   commands/
     clone-website.md # Thin Claude Code invocation bridge
 ```
 
 ## Agent Workflow
-- Edit `.agents/skills/clone-website/` for cloning-workflow changes. It is the canonical skill used by Codex, Cursor, and OpenCode.
+- Edit `.agents/skills/mokuton-skill/` for cloning-workflow changes. It is the canonical skill used by Codex, Cursor, and OpenCode.
 - Keep `.claude/commands/clone-website.md` as a thin Claude Code bridge to the canonical skill; do not duplicate the workflow there.

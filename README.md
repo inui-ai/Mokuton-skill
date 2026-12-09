@@ -5,7 +5,7 @@ A Next.js 16 starter for cloning existing websites as working local code.
 This repository bundles two things:
 
 - **A runnable Next.js app** at the project root (`src/app/`, Tailwind CSS 4, shadcn/ui, TypeScript). Run it with `npm run dev`.
-- **The `mokuton-skill`** under `.claude/skills/mokuton-skill/` and `.agents/skills/mokuton-skill/`. It guides an AI agent through cloning a website step by step.
+- **The `mokuton-skill`** under `.agents/skills/mokuton-skill/`. It guides an AI agent through cloning a website step by step.
 
 ## Expected clone structure
 
@@ -30,6 +30,17 @@ Open http://localhost:3000.
 ```bash
 npm run build
 ```
+
+## Docker
+
+```bash
+docker compose up
+```
+
+## Scripts
+
+- `scripts/check-skill.sh` — validates the skill (frontmatter, links, duplicates).
+- `scripts/download-assets.mjs` — downloads assets from a manifest JSON.
 
 ## How it works
 

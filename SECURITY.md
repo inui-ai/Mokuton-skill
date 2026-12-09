@@ -3,7 +3,7 @@
 ## Supported versions
 
 This project is a template rather than a versioned library. Security fixes are
-applied to the latest version of the `master` branch.
+applied to the latest version of the `main` branch.
 
 Projects created from this template do not receive fixes automatically. Their
 maintainers are responsible for reviewing relevant changes and updating their
@@ -34,8 +34,8 @@ a private contact method. Do not post vulnerability details there.
 
 Security reports may cover:
 
-- Code and dependencies shipped on the `master` branch
-- Helper and synchronization scripts under `scripts/`
+- Code and dependencies shipped on the `main` branch
+- Helper scripts under `scripts/` (currently minimal)
 - Repository configuration or defaults that could make generated projects
   insecure
 - AI-agent instructions that introduce a concrete security vulnerability
@@ -47,6 +47,6 @@ template are outside this project's security scope.
 ## Responsible use
 
 This template is intended for authorized development, migration, recovery, and
-learning. See [Not Intended For](README.md#not-intended-for) for prohibited
+learning. See [What it is for](README.md#what-it-is-for) for prohibited
 uses. Reports about abuse or copied content should not include sensitive
 security details in public channels.
