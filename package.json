@@ -32,7 +32,7 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "check": "npm run lint && npm run typecheck && npm run build",
+    "check": "npm run lint && npm run typecheck && npm run build && npm run test:e2e",
     "test:e2e": "playwright test",
     "compare": "node scripts/compare.mjs",
     "health-check": "node scripts/health-check.mjs",
