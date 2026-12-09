@@ -50,3 +50,8 @@ next-env.d.ts
 
 # Local temp files
 temp/
+
+# Playwright
+/test-results/
+/playwright-report/
+/playwright/.cache/
