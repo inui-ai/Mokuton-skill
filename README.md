@@ -70,6 +70,30 @@ You preview the result with `npm run dev`.
 
 It is not for copying content you do not own or bypassing protections. Use it only for sites you have rights to or for learning.
 
+## Example comparison
+
+This archive shows how a finished clone is reviewed, section by section.
+
+- Source: `nexusagent.framer.ai` (Framer).
+- Local clone: `/index.html`.
+- Capture: iframe rig at desktop 1440×900 and mobile 390×844, desktop scale 0.6028.
+- Each pair uses the same scroll position. Left is the source, right is the clone.
+- The free-plan "Made in Framer" badge is hidden. It is not part of the design.
+
+| Section | Main difference |
+| --- | --- |
+| Hero | Clone card is about 850px tall; source is about 900px. |
+| Problem | Icon tiles are 64px; source is 56px. |
+| Solution (pinned) | Clone scroll is 520vh; source is about 4279px. States are rebuilt, not pixel-copied. |
+| Process | Clone stage is 511px tall. Steps respond to hover and click. |
+| Testimonials | Local stock portraits. Three quotes share one attribution, as in the source. |
+| Footer | Band image uses `agent-design.png`. Wordmark is about 340px; source is about 380px. |
+| Mobile 390 | Hero media is 500px tall; source is about 560px. |
+
+All copy comes from `copy-desktop.json`, extracted from the DOM. There were no console errors and no horizontal scroll at 1440, 944, 809, or 390px.
+
+Use `npm run compare <source-url> <local-url>` to make a report like this. It writes side-by-side images and a per-viewport diff score.
+
 ## Credits
 
 Big thanks to [JCodesMore](https://github.com/JCodesMore) for the original `ai-website-cloner-template` that this project builds on.
