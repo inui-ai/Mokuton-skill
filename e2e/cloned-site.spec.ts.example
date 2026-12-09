@@ -1,0 +1,17 @@
+// Rename to <site>.spec.ts and replace <route> with the cloned route.
+import { expect, test } from "@playwright/test";
+
+test.describe("<site>", () => {
+  test("home route loads", async ({ page }) => {
+    await page.goto("/<route>");
+    await expect(page).toHaveTitle(/.+/);
+  });
+
+  test("no horizontal overflow", async ({ page }) => {
+    await page.goto("/<route>");
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > document.documentElement.clientWidth
+    );
+    expect(overflow).toBe(false);
+  });
+});

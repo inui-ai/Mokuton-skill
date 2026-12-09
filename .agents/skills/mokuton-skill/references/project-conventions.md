@@ -39,6 +39,11 @@ Stack-specific details for the bundled template. Read this when mapping work in 
 - 2-space indentation.
 - Responsive: mobile-first.
 
+## Testing
+
+- E2E tests live in `e2e/`. Add a `<site>.spec.ts` for each cloned route.
+- Use `e2e/cloned-site.spec.ts.example` as a starting point.
+
 ## Agent workflow
 
 - Edit `.agents/skills/mokuton-skill/` for cloning-workflow changes. It is the canonical skill.

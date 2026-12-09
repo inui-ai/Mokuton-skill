@@ -85,6 +85,7 @@ Cap this loop at 3 passes. After 3 passes, stop and report the remaining differe
 - [ ] All requested sections/routes render with real assets.
 - [ ] Important controls work.
 - [ ] Production check passes.
+- [ ] E2E tests added for cloned routes.
 - [ ] Remaining differences stated.
 
 ## Deliver
