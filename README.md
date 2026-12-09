@@ -74,6 +74,8 @@ It is not for copying content you do not own or bypassing protections. Use it on
 
 This archive shows how a finished clone is reviewed, section by section.
 
+This example was captured with an iframe rig and a standalone clone at `/index.html`. It was not produced by `npm run compare` or a Next.js route.
+
 - Source: `nexusagent.framer.ai` (Framer).
 - Local clone: `/index.html`.
 - Capture: iframe rig at desktop 1440×900 and mobile 390×844, desktop scale 0.6028.
@@ -135,7 +137,7 @@ This archive shows how a finished clone is reviewed, section by section.
 | Footer | Band image uses `agent-design.png`. Wordmark is about 340px; source is about 380px. |
 | Mobile 390 | Hero media is 500px tall; source is about 560px. |
 
-All copy comes from `copy-desktop.json`, extracted from the DOM. There were no console errors and no horizontal scroll at 1440, 944, 809, or 390px.
+All copy was extracted from the DOM. There were no console errors and no horizontal scroll at 1440, 944, 809, or 390px.
 
 Use `npm run compare <source-url> <local-url>` to make a report like this. It writes side-by-side images and a per-viewport diff score.
 

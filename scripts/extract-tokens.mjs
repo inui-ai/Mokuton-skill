@@ -33,16 +33,30 @@ const tokens = await page.evaluate(() => {
     }
   }
 
-  const colors = new Set();
-  const radii = new Set();
-  const spacings = new Set();
+  // value -> { count, origin }
+  const colors = new Map();
+  const radii = new Map();
+  const spacings = new Map();
+
+  const bump = (map, value, origin) => {
+    if (!value) return;
+    const prev = map.get(value);
+    if (prev) prev.count += 1;
+    else map.set(value, { value, count: 1, origin });
+  };
+
   const els = Array.from(document.querySelectorAll("*")).slice(0, 2000);
   for (const el of els) {
     const s = getComputedStyle(el);
-    if (s.backgroundColor && s.backgroundColor !== "rgba(0, 0, 0, 0)") colors.add(s.backgroundColor);
-    if (s.color) colors.add(s.color);
-    if (s.borderRadius && s.borderRadius !== "0px") radii.add(s.borderRadius);
-    if (s.gap && s.gap !== "normal") spacings.add(s.gap);
+    const tag = el.tagName.toLowerCase();
+    if (s.backgroundColor && s.backgroundColor !== "rgba(0, 0, 0, 0)") {
+      bump(colors, s.backgroundColor, `${tag} background-color`);
+    }
+    if (s.color) bump(colors, s.color, `${tag} color`);
+    if (s.borderRadius && s.borderRadius !== "0px") {
+      bump(radii, s.borderRadius, `${tag} border-radius`);
+    }
+    if (s.gap && s.gap !== "normal") bump(spacings, s.gap, `${tag} gap`);
   }
 
   // CSS custom properties on :root
@@ -57,10 +71,13 @@ const tokens = await page.evaluate(() => {
           }
         }
       }
-    } catch (e) {
+    } catch {
       // cross-origin stylesheet
     }
   }
+
+  const sortByFrequency = (map) =>
+    Array.from(map.values()).sort((a, b) => b.count - a.count || String(a.value).localeCompare(String(b.value)));
 
   return {
     body: {
@@ -71,9 +88,9 @@ const tokens = await page.evaluate(() => {
       lineHeight: body.lineHeight,
     },
     headings,
-    colors: Array.from(colors),
-    radii: Array.from(radii),
-    spacings: Array.from(spacings),
+    colors: sortByFrequency(colors),
+    radii: sortByFrequency(radii),
+    spacings: sortByFrequency(spacings),
     rootVars,
   };
 });
@@ -95,9 +112,9 @@ for (const [k, v] of Object.entries(tokens.headings)) {
   lines.push(`  --${k}-line-height: ${v.lineHeight};`);
   lines.push(`  --${k}-letter-spacing: ${v.letterSpacing};`);
 }
-tokens.colors.forEach((c, idx) => lines.push(`  --color-${idx + 1}: ${c};`));
-tokens.radii.forEach((r, idx) => lines.push(`  --radius-${idx + 1}: ${r};`));
-tokens.spacings.forEach((s, idx) => lines.push(`  --space-${idx + 1}: ${s};`));
+tokens.colors.forEach((c, idx) => lines.push(`  --color-${idx + 1}: ${c.value}; /* ${c.count}x: ${c.origin} */`));
+tokens.radii.forEach((r, idx) => lines.push(`  --radius-${idx + 1}: ${r.value}; /* ${r.count}x: ${r.origin} */`));
+tokens.spacings.forEach((s, idx) => lines.push(`  --space-${idx + 1}: ${s.value}; /* ${s.count}x: ${s.origin} */`));
 for (const [k, v] of Object.entries(tokens.rootVars)) {
   lines.push(`  ${k}: ${v};`);
 }

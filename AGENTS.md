@@ -25,7 +25,11 @@ A reusable template for reverse-engineering any website into a clean, modern Nex
 - `npm run build` — Production build
 - `npm run lint` — ESLint check
 - `npm run typecheck` — TypeScript check
-- `npm run check` — Run lint + typecheck + build
+- `npm run check` — Run lint + typecheck + build + test:e2e
+- `npm run test:e2e` — Playwright E2E tests
+- `npm run compare` — Source vs. local screenshot comparison
+- `npm run health-check` — Route health check
+- `npm run extract-tokens` — Design token extraction
 
 ## Code Style
 - TypeScript strict mode, no `any`

@@ -16,7 +16,11 @@ Stack-specific details for the bundled template. Read this when mapping work in 
 - `npm run build` — production build.
 - `npm run lint` — ESLint check.
 - `npm run typecheck` — TypeScript check.
-- `npm run check` — lint + typecheck + build.
+- `npm run check` — lint + typecheck + build + test:e2e.
+- `npm run test:e2e` — Playwright E2E tests.
+- `npm run compare` — source vs. local screenshot comparison.
+- `npm run health-check` — route health check.
+- `npm run extract-tokens` — design token extraction.
 
 ## Paths
 

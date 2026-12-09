@@ -51,6 +51,8 @@ Read [the inspection reference](references/inspection-guide.md) for extraction a
 
 Use the source's real text and the files it actually loads: fonts, images, SVGs, and video. A same-named substitute from another provider or icon set has different metrics or shapes. Measure important geometry/computed styles. Inspect layered images and media elements before rebuilding a visual as HTML. Track source URL → local asset path and verify content type/dimensions: a `.png` URL may return AVIF.
 
+Use `node scripts/extract-tokens.mjs <source-url>` for tokens and `node scripts/download-assets.mjs manifest.json` for assets.
+
 Finish when every section and meaningful state has enough evidence to build, with unavailable details identified. A large DOM dump does not replace looking at the page.
 
 ## 3. Build a complete first pass
@@ -61,7 +63,7 @@ Build coherent sections with real content. Delegate independent pages/sections a
 
 Recreate in-scope interactions. Preserve real outbound destinations. Rewrite links to local routes when those routes are included; leave out-of-scope destinations pointing to the source and disclose them. Visible controls must perform the behavior they promise.
 
-Run the appropriate project check after an integrated slice. Finish this pass when every requested section/route renders with actual assets and important controls work.
+Run the appropriate project check after an integrated slice; use `npm run health-check` after a slice is integrated. Finish this pass when every requested section/route renders with actual assets and important controls work.
 
 ## 4. Compare, repair, repeat
 
@@ -71,7 +73,7 @@ Fix the largest visible differences first: geometry, missing sections/layers, ty
 
 Exercise the real local workflow: navigation between cloned routes, mobile menu, tab/accordion states, carousel boundaries, primary actions, media controls, and observed scroll-linked transitions. Check runtime errors, missing assets, and horizontal overflow. When adding pages, verify existing routes still work. Use a few browser checks at these boundaries rather than assertions about class names.
 
-Run the project's production check. Completion requires a successful build and rendered comparison. State remaining differences precisely instead of calling an unchecked result pixel-perfect.
+Run the project's production check. On the compare loop, run `npm run compare <source-url> <local-url>`. Completion requires a successful build and rendered comparison. State remaining differences precisely instead of calling an unchecked result pixel-perfect.
 
 Cap this loop at 3 passes. After 3 passes, stop and report the remaining differences instead of continuing.
 

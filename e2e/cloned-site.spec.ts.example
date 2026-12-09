@@ -14,4 +14,29 @@ test.describe("<site>", () => {
     );
     expect(overflow).toBe(false);
   });
+
+  test("no console errors", async ({ page }) => {
+    const errors: string[] = [];
+    page.on("console", (message) => {
+      if (message.type() === "error") errors.push(message.text());
+    });
+    await page.goto("/<route>");
+    expect(errors).toEqual([]);
+  });
+
+  test("no failed requests", async ({ page }) => {
+    const failed: string[] = [];
+    page.on("requestfailed", (request) => failed.push(request.url()));
+    page.on("response", (response) => {
+      if (response.status() >= 400) failed.push(`${response.status()} ${response.url()}`);
+    });
+    await page.goto("/<route>");
+    expect(failed).toEqual([]);
+  });
+
+  test("has main content", async ({ page }) => {
+    await page.goto("/<route>");
+    const count = await page.locator("main, h1").count();
+    expect(count).toBeGreaterThan(0);
+  });
 });
