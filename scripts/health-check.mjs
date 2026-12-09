@@ -1,0 +1,54 @@
+// Usage: node scripts/health-check.mjs [base-url] [route ...]
+// Example: node scripts/health-check.mjs http://localhost:3000 / /about
+import { chromium } from "playwright";
+
+const args = process.argv.slice(2);
+const baseUrl = args[0] && args[0].startsWith("http") ? args[0] : "http://localhost:3000";
+const routes = args[0] && args[0].startsWith("http") ? args.slice(1) : (args.length ? args : ["/"]);
+const widths = [390, 1280];
+
+const browser = await chromium.launch();
+let failed = 0;
+
+for (const route of routes) {
+  for (const width of widths) {
+    const page = await browser.newPage({ viewport: { width, height: 900 } });
+    const failedRequests = [];
+    const consoleErrors = [];
+    page.on("requestfailed", (r) => failedRequests.push(r.url()));
+    page.on("response", (r) => { if (r.status() >= 400) failedRequests.push(`${r.status()} ${r.url()}`); });
+    page.on("console", (m) => { if (m.type() === "error") consoleErrors.push(m.text()); });
+
+    await page.goto(baseUrl + route, { waitUntil: "networkidle" });
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(1000);
+
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > document.documentElement.clientWidth
+    );
+    const missingImages = await page.evaluate(() =>
+      Array.from(document.images)
+        .filter((img) => !img.complete || img.naturalWidth === 0)
+        .map((img) => img.src)
+    );
+
+    const issues = [];
+    if (overflow) issues.push("horizontal overflow");
+    if (failedRequests.length) issues.push(`failed requests: ${failedRequests.length}`);
+    if (consoleErrors.length) issues.push(`console errors: ${consoleErrors.length}`);
+    if (missingImages.length) issues.push(`missing images: ${missingImages.length}`);
+
+    const status = issues.length ? "FAIL" : "PASS";
+    if (issues.length) failed++;
+    console.log(`[${status}] ${route} @ ${width}px${issues.length ? " — " + issues.join("; ") : ""}`);
+    if (failedRequests.length) failedRequests.forEach((u) => console.log(`      req: ${u}`));
+    if (consoleErrors.length) consoleErrors.forEach((e) => console.log(`      err: ${e}`));
+    if (missingImages.length) missingImages.forEach((u) => console.log(`      img: ${u}`));
+
+    await page.close();
+  }
+}
+
+await browser.close();
+console.log(failed ? `\n${failed} failing checks.` : "\nAll checks passed.");
+process.exit(failed ? 1 : 0);

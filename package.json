@@ -33,7 +33,10 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "check": "npm run lint && npm run typecheck && npm run build",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "compare": "node scripts/compare.mjs",
+    "health-check": "node scripts/health-check.mjs",
+    "extract-tokens": "node scripts/extract-tokens.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.3.0",
@@ -55,6 +58,8 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
+    "pixelmatch": "^8.0.0",
+    "pngjs": "^7.0.0",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

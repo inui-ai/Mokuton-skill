@@ -44,6 +44,14 @@ Stack-specific details for the bundled template. Read this when mapping work in 
 - E2E tests live in `e2e/`. Add a `<site>.spec.ts` for each cloned route.
 - Use `e2e/cloned-site.spec.ts.example` as a starting point.
 
+## Scripts
+
+- `scripts/check-skill.sh` — validates the skill.
+- `scripts/download-assets.mjs` — downloads assets from a manifest.
+- `scripts/compare.mjs` — source vs. local screenshot comparison.
+- `scripts/health-check.mjs` — route health check.
+- `scripts/extract-tokens.mjs` — design token extraction.
+
 ## Agent workflow
 
 - Edit `.agents/skills/mokuton-skill/` for cloning-workflow changes. It is the canonical skill.

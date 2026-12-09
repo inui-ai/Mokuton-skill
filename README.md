@@ -39,6 +39,9 @@ evals/
 
 - `scripts/check-skill.sh` — validates the skill (frontmatter, links, duplicates).
 - `scripts/download-assets.mjs` — downloads assets from a manifest JSON.
+- `scripts/compare.mjs` — compares source vs. local screenshots at set widths and reports a diff score.
+- `scripts/health-check.mjs` — checks local routes for overflow, failed requests, console errors, and missing images.
+- `scripts/extract-tokens.mjs` — extracts design tokens from a source URL into CSS variables.
 
 ## How it works
 
