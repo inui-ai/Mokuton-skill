@@ -7,14 +7,33 @@ This repository bundles two things:
 - **A runnable Next.js app** at the project root (`src/app/`, Tailwind CSS 4, shadcn/ui, TypeScript). Run it with `npm run dev`.
 - **The `mokuton-skill`** under `.agents/skills/mokuton-skill/`. It guides an AI agent through cloning a website step by step.
 
-## Expected clone structure
+## Project structure
 
-When cloning a site, use these folders:
-
-- `src/app/` — routes and pages
-- `src/components/sites/<site>/` — site components
-- `public/sites/<site>/` — site assets
-- `docs/research/<site>/` — research notes and comparisons
+```
+src/
+  app/              # Next.js routes
+  components/       # React components
+    ui/             # shadcn/ui primitives
+    sites/<site>/   # Source-specific components, including extracted SVGs
+  lib/
+    utils.ts        # cn() utility (shadcn)
+  types/            # TypeScript interfaces
+  hooks/            # Custom React hooks
+public/
+  sites/<site>/     # Source-specific images, fonts, video, and other assets
+docs/
+  research/<site>/  # Page brief, asset map, and inspection evidence
+  design-references/ # Screenshots and visual references
+scripts/            # Helper scripts
+.agents/
+  skills/
+    mokuton-skill/  # Canonical cloning workflow
+.claude/
+  commands/
+    clone-website.md # Thin Claude Code invocation bridge
+evals/
+  prompts.md        # Eval prompts
+```
 
 ## Scripts
 
