@@ -80,6 +80,51 @@ This archive shows how a finished clone is reviewed, section by section.
 - Each pair uses the same scroll position. Left is the source, right is the clone.
 - The free-plan "Made in Framer" badge is hidden. It is not part of the design.
 
+### Hero
+
+| Source | Clone |
+| --- | --- |
+| ![Source hero](docs/design-references/nexusagent/hero-src.png) | ![Clone hero](docs/design-references/nexusagent/hero-clone.png) |
+
+### Problem
+
+| Source | Clone |
+| --- | --- |
+| ![Source problem](docs/design-references/nexusagent/problem-src.png) | ![Clone problem](docs/design-references/nexusagent/problem-clone.png) |
+
+### Solution (pinned scene)
+
+| Source | Clone |
+| --- | --- |
+| ![Source solution](docs/design-references/nexusagent/solution-src.png) | ![Clone solution](docs/design-references/nexusagent/solution-clone.png) |
+
+### Process
+
+| Source | Clone |
+| --- | --- |
+| ![Source process](docs/design-references/nexusagent/process-src.png) | ![Clone process](docs/design-references/nexusagent/process-clone.png) |
+
+### Testimonials
+
+| Source | Clone |
+| --- | --- |
+| ![Source testimonials](docs/design-references/nexusagent/testi-src.png) | ![Clone testimonials](docs/design-references/nexusagent/testi-clone.png) |
+
+### Footer
+
+| Source | Clone |
+| --- | --- |
+| ![Source footer](docs/design-references/nexusagent/footer-src.png) | ![Clone footer](docs/design-references/nexusagent/footer-clone.png) |
+
+### Mobile 390
+
+| Source | Clone |
+| --- | --- |
+| ![Source mobile hero](docs/design-references/nexusagent/m-hero-src.png) | ![Clone mobile hero](docs/design-references/nexusagent/m-hero-clone.png) |
+| ![Source mobile problem](docs/design-references/nexusagent/m-problem-src.png) | ![Clone mobile problem](docs/design-references/nexusagent/m-problem-clone.png) |
+
+### Differences
+
 | Section | Main difference |
 | --- | --- |
 | Hero | Clone card is about 850px tall; source is about 900px. |
