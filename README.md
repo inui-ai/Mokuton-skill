@@ -74,6 +74,10 @@ It is not for copying content you do not own or bypassing protections. Use it on
 
 This archive shows how a finished clone is reviewed, section by section.
 
+![Side-by-side check: original on the left, clone on the right](docs/design-references/comparison.png)
+
+*Example of a side-by-side check: original on the left, clone on the right.*
+
 - Source: `nexusagent.framer.ai` (Framer).
 - Local clone: `/index.html`.
 - Capture: iframe rig at desktop 1440×900 and mobile 390×844, desktop scale 0.6028.
